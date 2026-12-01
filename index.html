@@ -1,5 +1,8 @@
 <html>
 	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Anton Vronskii</title>
 		<link rel="preconnect" href="https://fonts.gstatic.com">
 		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&display=swap" rel="stylesheet">
 		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -31,6 +34,9 @@
 				height: 32px;
 				object-fit: contain;
 			}
+			.icon[src$="telegram.svg"] {
+				transform: translateY(-2px); /* the plane sits lower in its box than the envelope */
+			}
 
 			.greeting {
 				font-family: "Roboto Mono";
@@ -58,6 +64,7 @@
 				display: flex;
 				flex-direction: column;
 				margin-left: 100px;
+				white-space: nowrap;
 			}
 
 			img.bordered {
@@ -77,7 +84,9 @@
 
 			ul.images figure {
 				flex: 0 0 auto;
+				align-self: flex-start; /* captions start right under each image */
 				margin-right: 10px;
+				margin-bottom: 0;
 				display: table; /* To wrap by image width */
 			}
 
@@ -96,6 +105,56 @@
 				/* Wrap by image width */
 				display: table-caption;
 				caption-side: bottom;
+			}
+
+			/* Image captions are light and add space: pull the next title up a bit */
+			ul.images {
+				margin-bottom: 0;
+			}
+			.project:has(> ul.images:last-child) + .project {
+				margin-top: 90px !important;
+			}
+
+			.year {
+				display: block;
+				font-weight: 400;
+				color: #999;
+				font-size: 15pt;
+				line-height: 32px;
+			}
+
+			.section-title {
+				font-family: "Roboto Mono";
+				font-size: 64px;
+				line-height: 64px;
+				margin-top: 200px;
+			}
+
+			/* Phones */
+			@media (max-width: 900px) {
+				body { font-size: 16px; line-height: 26px; }
+				.main-container { margin: 12px 16px 60px 16px; }
+				.contacts-container { display: grid; grid-template-columns: 24px auto; justify-content: start; }
+				.contacts-container .icon { margin-right: 0; }
+				.contacts-container { column-gap: 14px; }
+				.contacts-container > div { display: none; }
+				.intro { flex-direction: column; margin: 20px 0 40px 0 !important; }
+				.greeting { font-size: 120px; line-height: 120px; margin: 20px 0 20px 0; }
+				.intro .text { margin-top: 0 !important; }
+				.project { margin-top: 72px !important; }
+				.project:has(> ul.images:last-child) + .project { margin-top: 52px !important; }
+				.title { font-size: 22px; line-height: 30px; }
+				.year { font-size: 15px; line-height: 24px; }
+				.section-title { font-size: 40px; line-height: 40px; margin-top: 96px; }
+				.text-links-container { flex-direction: column; }
+				.links-container { flex-direction: row; flex-wrap: wrap; margin: 12px 0 0 0; }
+				.links-container a { margin-right: 24px; }
+				ul.images { margin: 20px -24px 0 -24px !important; padding: 0 16px; }
+				ul.images figure { margin-left: 0; }
+				ul.images img, ul.images video, figure video { height: 420px !important; width: auto; }
+				ul.images img.wide { height: 260px !important; }
+				.caption { font-size: 13px; line-height: 18px; }
+				video { max-width: 100%; }
 			}
 
 			/* Disabling scroll bar for horizontally scrolling images */
@@ -117,54 +176,141 @@
 					<a href="mailto:&#118;&#114;&#111;&#110;&#115;&#107;&#105;&#105;&#046;&#097;&#110;&#116;&#111;&#110;&#064;&#103;&#109;&#097;&#105;&#108;&#046;&#099;&#111;&#109;">&#118;&#114;&#111;&#110;&#115;&#107;&#105;&#105;&#046;&#097;&#110;&#116;&#111;&#110;&#064;&#103;&#109;&#097;&#105;&#108;&#046;&#099;&#111;&#109;</a>
 				</div>
 
-				<div style="display: flex; margin: 60 0 100 0;">
+				<div class="intro" style="display: flex; margin: 60 0 100 0;">
 					<div class="greeting">
 						Hi
 					</div>
 					<div class="text" style="margin-top: 75px;">
-						My name is Anton Vronskii.<br/>
-						I am an engineer with extensive product management experience.<br/>
-						Traditional r&#233;sum&#233; (<a href="./resume-anton-vronskii.pdf">pdf</a>, <a href="https://linkedin.com/in/anton-vronskii">LinkedIn</a>) doesn't do the best job to&nbsp;represent who I am, what I can and what I like to do the most. The&nbsp;collection of my favorite fun little projects below augments the&nbsp;r&#233;sum&#233; to mitigate that.
+						I'm Anton Vronskii. PM by day. Late evenings I build things out of&nbsp;curiosity. Here are some of them. Together with my r&#233;sum&#233; (<a href="./resume-anton-vronskii.pdf">pdf</a>, <a href="https://linkedin.com/in/anton-vronskii">LinkedIn</a>, <a href="https://patents.google.com/patent/US10691711B2/en">US&nbsp;patent</a>), they show who I am and what I can do.
 					</div>
 				</div>
 
 				<div class="project" style="margin-top: 100px;">
 					<div class="title">
-						Offline sync
+						Underway <span class="year">2026</span>
 					</div>
 					<div class="text-links-container">
 						<div class="text">
-							In our little money tracking iOS app I wanted to explore the&nbsp;possibility of tracking spendings together with a partner but without sending your data to any servers. The approach I pursued is&nbsp;a&nbsp;peer-to-peer sync over bluetooth. It was interesting to see how it works from technical perspective (both networking and sync logic), how to explain the workflow to a user and how the approach enables regular family discussions on financial topics.
+							<p style="margin-top: 0">An iOS app for messy life admin: refunds, insurance claims, disputed bills. You describe the mess in your own words, by voice or text. The app turns it into one plan: steps, dates and whose move it is. When something changes, you just say so, and the same plan updates. It can search the web and draft a&nbsp;message for you, but it never sends or pays anything itself.</p>
+							<p style="margin-bottom: 0">I made it with <a href="https://www.linkedin.com/in/olevchuk/">Oleg Levchuk</a> and a team of AI coding agents: the Swift app, a small Cloudflare backend and the planner. Testing the model's replies was the most interesting part, so I wrote down how we did it. We stopped before product-market fit.</p>
 						</div>
 						<div class="links-container">
-							<a href="https://github.com/Sharrp/monnaie/tree/master/monnaie/Model/Sync">github</a>
-							<a href="https://readymag.com/u80386666/Portfolio/4/">app's design page</a>
+							<a href="./underway-evals.html">AI eval approach</a>
+							<a href="https://apps.apple.com/jp/app/underway-ai-to-do-planner/id6792667401?l=en-US">App Store</a>
 						</div>
 					</div>
 
-					<ul class="images" style="margin-left:-37;">
+					<ul class="images">
 						<figure>
-							<img src="./img/monnaie-sync-1.png" style="height:640px;" alt="" />
-							<figcaption class="caption">Screen explaining the sync process</figcaption>
+							<a href="./img/underway-1.jpg" target="_blank"><img src="./img/underway-1.jpg" class="bordered" style="height:600px;" alt="Underway home screen with three life-admin cases" /></a>
+							<figcaption class="caption">All your cases in one list</figcaption>
 						</figure>
 						<figure>
-							<img src="./img/monnaie-sync-2.png" style="height:640px;" alt="" />
-							<figcaption class="caption">Sync request is sent automatically</figcaption>
+							<a href="./img/underway-2.jpg" target="_blank"><img src="./img/underway-2.jpg" class="bordered" style="height:600px;" alt="A messy voice note turned into a three-step plan" /></a>
+							<figcaption class="caption">Say it messy, get a plan</figcaption>
 						</figure>
 						<figure>
-							<img src="./img/monnaie-sync-3.png" style="height:640px;" alt="" />
-							<figcaption class="caption">Syncronization is done</figcaption>
+							<a href="./img/underway-3.jpg" target="_blank"><img src="./img/underway-3.jpg" class="bordered" style="height:600px;" alt="The app checks the web and suggests the next move" /></a>
+							<figcaption class="caption">Stuck? It checks the web for&nbsp;the&nbsp;next move</figcaption>
+						</figure>
+						<figure>
+							<a href="./img/underway-4.jpg" target="_blank"><img src="./img/underway-4.jpg" class="bordered" style="height:600px;" alt="The plan updates after the user says what changed" /></a>
+							<figcaption class="caption">Say what changed, the plan updates</figcaption>
+						</figure>
+						<figure>
+							<a href="./img/underway-5.jpg" target="_blank"><img src="./img/underway-5.jpg" class="bordered" style="height:600px;" alt="Nothing to do until the insurer replies" /></a>
+							<figcaption class="caption">Nothing to do until someone replies</figcaption>
 						</figure>
 					</ul>
 				</div>
 
 				<div class="project">
 					<div class="title">
-						Hacking hacking in Cyberpunk
+						Player for Pryda lovers <span class="year">2026</span>
 					</div>
 					<div class="text-links-container">
 						<div class="text">
-							Cyberpunk 2077 brought memorable experiences and hacking puzzles were one of them. First 10 times. Then it became a burden which I decided to automate using computer vision and great computational power of modern mobile devices. "Point camera and get a solution in a second" approach allowed me to explore how&nbsp;to&nbsp;work with computer vision and solution presentation. And&nbsp;I&nbsp;couldn't miss an opportunity to hack hacking in Cyberpunk!
+							<p style="margin-top: 0">A music player I made for myself. I listen to a lot of Eric Prydz: tracks, radio-show rips, unreleased IDs and hour-long mixes. Normal players handle that kind of collection badly. This one reads a&nbsp;folder in iCloud Drive, remembers where you stopped in a mix, and shows the waveform so you can jump to the drop. It also keeps listening stats.</p>
+							<p style="margin-bottom: 0">I made all of it with AI coding agents, the design included. It's an unofficial fan project, and no music is included.</p>
+						</div>
+						<div class="links-container">
+							<a href="https://github.com/Sharrp/pryda-player">github</a>
+						</div>
+					</div>
+
+					<ul class="images">
+						<figure>
+							<a href="./img/pryda-library.jpg" target="_blank"><img src="./img/pryda-library.jpg" style="height:600px;" alt="Library sorted by radio-show episode" /></a>
+							<figcaption class="caption">Library by episode, with a quick index</figcaption>
+						</figure>
+						<figure>
+							<a href="./img/pryda-player.jpg" target="_blank"><img src="./img/pryda-player.jpg" style="height:600px;" alt="Dark Now Playing screen with a wireframe sphere and waveform" /></a>
+							<figcaption class="caption">Now Playing, inspired by the live shows</figcaption>
+						</figure>
+					</ul>
+				</div>
+
+				<div class="project">
+					<div class="title">
+						Decision layer <span class="year">2026</span>
+					</div>
+					<div class="text-links-container">
+						<div class="text">
+							<p style="margin-top: 0">Our first idea in 2026: help a team make one big business decision, like switching CRM vendors. Instead of a chat log, the agent kept one shared record of the decision: claims, assumptions, open questions and risks. Each item showed where it came from, so the agent's guess could never pass as a fact. And the agent said plainly whether the decision was ready to make, and what would change the call.</p>
+							<p style="margin-bottom: 0">We parked it after a few months, without product-market fit. The screenshots are from a clickable concept with everything hardcoded. The Slack, ChatGPT and Claude Code screens are mockups.</p>
+						</div>
+					</div>
+
+					<ul class="images">
+						<figure>
+							<a href="./img/decision-layer-1.jpg" target="_blank"><img src="./img/decision-layer-1.jpg" class="bordered wide" style="height:600px;" alt="Mock Slack channel where the decision layer says the case is not ready" /></a>
+							<figcaption class="caption">In Slack: not ready yet, and here's why</figcaption>
+						</figure>
+						<figure>
+							<a href="./img/decision-layer-2.jpg" target="_blank"><img src="./img/decision-layer-2.jpg" class="bordered wide" style="height:600px;" alt="Mock Claude Code session where a user brings in the decision" /></a>
+							<figcaption class="caption">In Claude Code: the question gets checked before the answer</figcaption>
+						</figure>
+						<figure>
+							<a href="./img/decision-layer-3.jpg" target="_blank"><img src="./img/decision-layer-3.jpg" class="bordered wide" style="height:600px;" alt="The full decision case with a verdict and the claims it rests on" /></a>
+							<figcaption class="caption">The full case: the verdict and the claims it rests on</figcaption>
+						</figure>
+					</ul>
+				</div>
+
+				<div class="project">
+					<div class="title">
+						Crowd vs. ChatGPT in chess <span class="year">2023</span>
+					</div>
+					<div class="text-links-container">
+						<div class="text">
+							<p style="margin-top: 0">A chess game between ChatGPT, then less than a year old, and a crowd of people on Toloka, the crowdsourcing platform where I worked. The crowd played white. For each move, a script showed the board to 5 random people and paid 2&nbsp;cents for each valid answer. Many answers were nonsense, from random letters to a pasted Wikipedia article about chess notation. The rules of chess made a free, automatic filter: the script accepted and paid only for legal moves, and kept asking more people until one move got enough votes. ChatGPT got the position as text and replied with a move.</p>
+							<p style="margin-bottom: 0">The game took about 12 hours. The crowd won with checkmate on move 37.</p>
+						</div>
+					</div>
+
+					<ul class="images">
+						<figure>
+							<a href="./img/chess-crowd-key-move.jpg" target="_blank"><img src="./img/chess-crowd-key-move.jpg" style="height:600px;" alt="Chess position: black knight on e4 is undefended, white queen on e2 can take it" /></a>
+							<figcaption class="caption">Move 15. ChatGPT left its knight undefended. 4 of 5 people voted to take it</figcaption>
+						</figure>
+						<figure>
+							<a href="./img/chess-crowd-mate.jpg" target="_blank"><img src="./img/chess-crowd-mate.jpg" style="height:600px;" alt="Final position: white rook on f7 checkmates the black king" /></a>
+							<figcaption class="caption">Move 37. Checkmate</figcaption>
+						</figure>
+					</ul>
+				</div>
+
+				<div class="section-title">
+					Earlier
+				</div>
+
+				<div class="project">
+					<div class="title">
+						Hacking hacking in Cyberpunk <span class="year">2020</span>
+					</div>
+					<div class="text-links-container">
+						<div class="text">
+							Cyberpunk 2077 had memorable hacking puzzles. For the first 10 times. Then they became a chore, so I automated them with computer vision on a phone. "Point the camera, get a solution in a second" let me explore how to work with computer vision and how to communicate the solution. And&nbsp;I&nbsp;couldn't miss a chance to hack hacking in Cyberpunk!
 						</div>
 						<div class="links-container">
 							<a href="https://github.com/Sharrp/breach-protocol-camera">github</a>
@@ -173,11 +319,11 @@
 
 					<ul class="images">
 						<figure>
-							<img src="./img/cyberhacking-playground.png" class="bordered" style="height:600px;" alt="Swift Playgrounds with code to test Vision framework" />
+							<a href="./img/cyberhacking-playground.png" target="_blank"><img src="./img/cyberhacking-playground.png" class="bordered" style="height:600px;" alt="Swift Playgrounds with code to test Vision framework" /></a>
 							<figcaption class="caption">Quickly testing in Swift Playgrounds how Vision framework works</figcaption>
 						</figure>
 						<figure>
-							<img src="./img/cyberhacking-manual-corrections.jpg" style="height:600px;" alt="" />
+							<a href="./img/cyberhacking-manual-corrections.jpg" target="_blank"><img src="./img/cyberhacking-manual-corrections.jpg" style="height:600px;" alt="" /></a>
 							<figcaption class="caption">First working solution with an ability to correct recognized text</figcaption>
 						</figure>
 						<figure>
@@ -191,41 +337,40 @@
 
 				<div class="project">
 					<div class="title">
-						Exploring horizons for Yandex.Search
+						Offline sync <span class="year">2018</span>
 					</div>
 					<div class="text-links-container">
 						<div class="text">
-							At Yandex I was lucky to be a part of the "special force" group responsible for conducting quick bold experiments with Yandex Search apps to bring valuable insights to the team working on&nbsp;the&nbsp;core applications. To ensure stability of the app with millions of users, minimize risks of negative impact and speed up experimentation we created a separate version of the app based on the mix of web and native technologies.
+							In our little money-tracking iOS app we wanted partners to track spending together without sending their data to any server. We went with a&nbsp;peer-to-peer sync over Bluetooth. It was interesting to see how it works technically (both networking and sync logic), how to explain the flow to a user, and how it leads to regular family talks about money.
+						</div>
+						<div class="links-container">
+							<a href="https://github.com/Sharrp/monnaie/tree/master/monnaie/Model/Sync">github</a>
 						</div>
 					</div>
 
-					<ul class="images">
+					<ul class="images" style="margin-left:-37;">
 						<figure>
-							<img src="./img/search-tablets.png" class="bordered" style="height:600px;" alt="" />
-							<figcaption class="caption">Making rich search results for tablets</figcaption>
+							<a href="./img/monnaie-sync-1.png" target="_blank"><img src="./img/monnaie-sync-1.png" style="height:640px;" alt="" /></a>
+							<figcaption class="caption">Screen explaining the sync process</figcaption>
 						</figure>
 						<figure>
-							<img src="./img/search-framer-layout.jpeg" style="height:600px;" alt="" />
-							<figcaption class="caption">Researching ways of making search prototyping easier by switching to a text-based approach</figcaption>
+							<a href="./img/monnaie-sync-2.png" target="_blank"><img src="./img/monnaie-sync-2.png" style="height:640px;" alt="" /></a>
+							<figcaption class="caption">Sync request is sent automatically</figcaption>
 						</figure>
 						<figure>
-							<img src="./img/search-morda.png" class="bordered" style="height:600px;" alt="" />
-							<figcaption class="caption">Experimenting with bold event-based variations of main screen</figcaption>
-						</figure>
-						<figure>
-							<img src="./img/search-layouts.png" style="height:600px;" alt="" />
-							<figcaption class="caption">Studying different layouts with real data</figcaption>
+							<a href="./img/monnaie-sync-3.png" target="_blank"><img src="./img/monnaie-sync-3.png" style="height:640px;" alt="" /></a>
+							<figcaption class="caption">Synchronization is done</figcaption>
 						</figure>
 					</ul>
 				</div>
 
-				<div class="project" style="margin-top: 100px;">
+				<div class="project">
 					<div class="title">
-						Search results on a map
+						Search results on a map <span class="year">2016</span>
 					</div>
 					<div class="text-links-container">
 						<div class="text">
-							While being a part of Maps team at Yandex I was lucky to work on&nbsp;a&nbsp;complex task of presenting search results while bringing more details without cluttering the map and making behavior of this dynamic environment (people interact with a map in multiple ways) predictable. Open Yandex.Maps app and try it for yourself! (hint: Moscow is a nice place with a lot of cafes).
+							On the Yandex Maps team I was lucky to work on a hard problem: show search results on a map with more detail, but without clutter. And keep the map predictable while people interact with it in many ways at once.
 						</div>
 						<div class="links-container">
 							<a href="https://patents.google.com/patent/US10691711B2/en?oq=US10691711B2">patent: US10691711B2</a>
@@ -243,11 +388,52 @@
 
 				<div class="project">
 					<div class="title">
-						Push url to a phone
+						Exploring horizons for Yandex.Search <span class="year">2015</span>
 					</div>
 					<div class="text-links-container">
 						<div class="text">
-							Long time ago (in 2012) it was tedious to ask your phone to open a&nbsp;link from a&nbsp;computer. There was no AirDrop, no convenient messengers, no real-time text editors only obsessive QR-code generation. Being a fan of Alfred.app I created a 3-part solution for&nbsp;this problem: Alfred extension to send a link from a mac, python server to receive requests and send push notifications and an iOS client that receives push notification and opens a link in one tap. It&nbsp;was a fun technical &#233;tude to explore how three different applications can communicate to enable a simple two-step workflow: paste link in Alfred and tap on a push notification on&nbsp;a&nbsp;phone.
+							At Yandex I was a part of the "special force" group that ran quick, bold experiments with the Yandex Search apps and brought what we learned back to the core app team. The main app had millions of users. To keep it stable, avoid hurting it and move faster, we built a separate version of the app on a mix of web and native technologies.
+						</div>
+					</div>
+
+					<ul class="images">
+						<figure>
+							<a href="./img/search-tablets.png" target="_blank"><img src="./img/search-tablets.png" class="bordered" style="height:600px;" alt="" /></a>
+							<figcaption class="caption">Making rich search results for tablets</figcaption>
+						</figure>
+						<figure>
+							<a href="./img/search-framer-layout.jpeg" target="_blank"><img src="./img/search-framer-layout.jpeg" style="height:600px;" alt="" /></a>
+							<figcaption class="caption">Researching ways of making search prototyping easier by switching to a text-based approach</figcaption>
+						</figure>
+						<figure>
+							<a href="./img/search-morda.png" target="_blank"><img src="./img/search-morda.png" class="bordered" style="height:600px;" alt="" /></a>
+							<figcaption class="caption">Experimenting with bold event-based variations of main screen</figcaption>
+						</figure>
+						<figure>
+							<a href="./img/search-layouts.png" target="_blank"><img src="./img/search-layouts.png" style="height:600px;" alt="" /></a>
+							<figcaption class="caption">Studying different layouts with real data</figcaption>
+						</figure>
+					</ul>
+				</div>
+
+				<div class="project">
+					<div class="title">
+						Live board for designers <span class="year">2013</span>
+					</div>
+					<div class="text-links-container">
+						<div class="text">
+							At Yandex, designers worked on dozens of products, and they rarely saw what their colleagues were making. Their work did exist in one place, though: as images attached to tasks in the issue tracker. So I made a small internal site that collected those images from all the design projects into one live feed. You could scroll through everything, or open the page of one designer.
+						</div>
+					</div>
+				</div>
+
+				<div class="project">
+					<div class="title">
+						Push url to a phone <span class="year">2012</span>
+					</div>
+					<div class="text-links-container">
+						<div class="text">
+							Some technologies that look obvious today didn't exist yet in&nbsp;2012. There was no AirDrop, no convenient messengers, no real-time text editors, only obsessive QR-code generation. So opening a link from a computer on your phone was tedious. Being a fan of Alfred.app, I made a 3-part workaround: an Alfred extension to send a link from a Mac, a Python server to receive it and send a push notification, and an iOS client that opens the link in one tap. It&nbsp;was a fun technical &#233;tude: three different apps talking to each other to enable a simple two-step flow.
 						</div>
 						<div class="links-container">
 							<a href="https://github.com/Sharrp/url-notifier">github</a>
@@ -261,9 +447,9 @@
 					</div>
 					<div class="text-links-container">
 						<div class="text">
-							<p style="margin-top: 0">I shipped production software written in Swift, Python, Obj C and&nbsp;ANSI C. And I have hands-on experience with Javascript and C++.</p>
+							<p style="margin-top: 0">I write Swift, SwiftUI, Python and TypeScript. Earlier I shipped production software written in Obj C and&nbsp;ANSI C. These days I mostly write code together with AI agents like Claude Code.</p>
 
-							<p>Among others I used paper (physical), Sketch, Keynote, Framer to&nbsp;create prototypes of different levels of fidelity.</p>
+							<p>I prototype on paper (physical), in plain HTML or straight in the app, whatever answers the question fastest.</p>
 
 							<p style="margin-bottom: 10;">My Arduino experience is limited but it was fun building a few projects below:
 						</div>
@@ -271,15 +457,15 @@
 
 					<ul class="images">
 						<figure>
-							<img src="./img/arduino-diodes.jpeg" style="height:600px;" alt="" />
+							<a href="./img/arduino-diodes.jpeg" target="_blank"><img src="./img/arduino-diodes.jpeg" style="height:600px;" alt="" /></a>
 							<figcaption class="caption">&quot;Hello, World&quot; of Arduino &mdash; blinking diodes</figcaption>
 						</figure>
 						<figure>
-							<img src="./img/arduino-test-stand.jpg" style="height:600px;" alt="" />
+							<a href="./img/arduino-test-stand.jpg" target="_blank"><img src="./img/arduino-test-stand.jpg" style="height:600px;" alt="" /></a>
 							<figcaption class="caption">Making a robot that &quot;senses&quot; geometry of a surrounding room</figcaption>
 						</figure>
 						<figure>
-							<img src="./img/arduino-weather.jpeg" style="height:600px;" alt="" />
+							<a href="./img/arduino-weather.jpeg" target="_blank"><img src="./img/arduino-weather.jpeg" style="height:600px;" alt="" /></a>
 							<figcaption class="caption">Simple setup to measure and display temperature and humidity</figcaption>
 						</figure>
 					</ul>

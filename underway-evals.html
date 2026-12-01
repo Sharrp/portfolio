@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>How we tested our AI products · Anton Vronskii</title>
+		<meta name="description" content="How we tested Underway and the decision layer: code checks first, a judge for the rest." />
+		<link rel="preconnect" href="https://fonts.gstatic.com">
+		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+		<style>
+			/* Same base styles as index.html */
+			body {
+			  font-family: "Poppins", sans-serif;
+			  font-size: 15pt;
+			  line-height: 32px;
+			  color: #222;
+			}
+			a {
+				color: #222;
+			}
+			a:hover {
+				opacity: 0.7;
+				text-decoration: none;
+			}
+			.main-container {
+				margin: 20px 80px 80px 80px;
+			}
+			@media (max-width: 900px) {
+				body { font-size: 16px; line-height: 26px; }
+				.main-container { margin: 12px 16px 60px 16px; }
+			}
+
+			.article {
+				max-width: 680px;
+				margin-top: 60px;
+			}
+			.article h1 {
+				font-family: "Roboto Mono", monospace;
+				font-size: 40px;
+				line-height: 1.2;
+				font-weight: 700;
+				margin: 0 0 40px 0;
+			}
+			.article ul {
+				padding-left: 22px;
+				margin: 0 0 16px 0;
+			}
+			.article li {
+				margin-bottom: 12px;
+			}
+			.article li ul {
+				margin-top: 8px;
+			}
+			.article li li {
+				margin-bottom: 4px;
+			}
+			.back {
+				font-family: "Roboto Mono", monospace;
+			}
+			@media (max-width: 900px) {
+				.article {
+					margin-top: 32px;
+				}
+				.article h1 {
+					font-size: 28px;
+					margin-bottom: 24px;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<div class="main-container">
+			<a class="back" href="./">&larr; all projects</a>
+
+			<div class="article">
+				<h1>How we tested our AI products</h1>
+
+				<p>In 2026 <a href="https://www.linkedin.com/in/olevchuk/">Oleg Levchuk</a> and I built two AI products with a team of AI coding agents. The first was a decision layer for business decisions. The second was <a href="https://apps.apple.com/jp/app/underway-ai-to-do-planner/id6792667401?l=en-US">Underway</a>, an iOS app that turns a messy life-admin problem into one living plan.</p>
+
+				<p>Our rule for testing: only the model's reply is unpredictable, so everything else gets checked in code. Each test said up front what a good result looks like. A code check decided it where possible. A judge, either a model or one of us, handled the rest. The method changed a lot as the products changed.</p>
+
+				<p>Ways we did it:</p>
+
+				<ul>
+					<li><strong>Model vs. model.</strong> Ran two frontier models on the same three business cases before picking one. Later, put eight candidates through the same suite before switching models.</li>
+					<li><strong>Recall test.</strong> Removed the "open questions" section from a decision, asked the model to rebuild it, and scored by hand how many real gaps it found.</li>
+					<li><strong>One behavior per check.</strong> Each check had two cases: one where the behavior should fire, and one where nothing should change. This replaced long scenario runs, where too much happened at once to tell what broke.</li>
+					<li><strong>Code first, judge second.</strong> Code caught duplicate facts, steps waiting on a deleted step, and steps marked done that weren't. The judge only saw what code couldn't decide.</li>
+					<li><strong>Synthetic users.</strong> A model played the user against a scripted world, for 2–7 turns per case. Rules were checked after every turn. A red run could be replayed without calling the model again.</li>
+					<li><strong>Cost on purpose.</strong>
+						<ul>
+							<li>Each prompt change got a budget of 3, 10 or 35 calls.</li>
+							<li>Sorting API providers by price made the same model 11× cheaper.</li>
+							<li>Moving the judge to a cheaper model cut a run from $0.49 to $0.007.</li>
+						</ul>
+					</li>
+					<li><strong>Measuring rare failures.</strong> Reran one case many times to see how often a bad search query happened. The answer: one run in three, on one case out of five.</li>
+					<li><strong>A real control group.</strong> A prompt comparison showed all versions agreeing. Then we saw the "old prompt" already had our change in it. We reran it with the true old prompt.</li>
+					<li><strong>Frozen holdouts.</strong> The cases, the rubric and the pass mark were fixed before the first call.</li>
+					<li><strong>Humans where code is blind.</strong> Code scored twelve long cases at 92%, but it covered less than a third of what the cases tested. By hand: 29 turns passed, 4 partly, 8 failed, out of 41.</li>
+					<li><strong>Every device bug becomes a test.</strong> It goes in the same commit as the fix, at the cheapest layer that can catch it, UI tests included.</li>
+					<li><strong>Release gate.</strong> One command ran the server tests, the iOS unit and UI tests, and a release build before anything went to the App Store.</li>
+				</ul>
+
+				<p>Underway shipped, but we stopped before product-market fit. Quality wasn't the hardest part. Getting enough test users on our budget was.</p>
+			</div>
+		</div>
+	</body>
+</html>
