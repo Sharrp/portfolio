@@ -42,7 +42,7 @@
 				font-family: "Roboto Mono";
 				font-size: 240px; 
 				font-weight: 400;
-				margin: 150 120 150 0;
+				margin: 150px 120px 150px -0.065em; /* "H" has a built-in left gap */
 			}
 
 			.project {
@@ -78,6 +78,7 @@
 				flex-direction: row;
 				padding: 0;
 				margin: 30 -80 0 -80;
+				padding: 0 80px; /* first image starts where the text starts */
 				overflow-x: auto;
 				scrollbar-width: none; /* Hide scrollbar in Firefox */
 			}
@@ -85,6 +86,7 @@
 			ul.images figure {
 				flex: 0 0 auto;
 				align-self: flex-start; /* captions start right under each image */
+				margin-left: 0;
 				margin-right: 10px;
 				margin-bottom: 0;
 				display: table; /* To wrap by image width */
@@ -139,7 +141,7 @@
 				.contacts-container { column-gap: 14px; }
 				.contacts-container > div { display: none; }
 				.intro { flex-direction: column; margin: 20px 0 40px 0 !important; }
-				.greeting { font-size: 120px; line-height: 120px; margin: 20px 0 20px 0; }
+				.greeting { font-size: 120px; line-height: 120px; margin: 20px 0 20px -0.065em; } /* "H" has a built-in left gap */
 				.intro .text { margin-top: 0 !important; }
 				.project { margin-top: 72px !important; }
 				.project:has(> ul.images:last-child) + .project { margin-top: 52px !important; }
@@ -149,7 +151,7 @@
 				.text-links-container { flex-direction: column; }
 				.links-container { flex-direction: row; flex-wrap: wrap; margin: 12px 0 0 0; }
 				.links-container a { margin-right: 24px; }
-				ul.images { margin: 20px -24px 0 -24px !important; padding: 0 16px; }
+				ul.images { margin: 20px -24px 0 -24px !important; padding: 0 24px; }
 				ul.images figure { margin-left: 0; }
 				ul.images img, ul.images video, figure video { height: 420px !important; width: auto; }
 				ul.images img.wide { height: 260px !important; }
@@ -348,7 +350,7 @@
 						</div>
 					</div>
 
-					<ul class="images" style="margin-left:-37;">
+					<ul class="images">
 						<figure>
 							<a href="./img/monnaie-sync-1.png" target="_blank"><img src="./img/monnaie-sync-1.png" style="height:640px;" alt="" /></a>
 							<figcaption class="caption">Screen explaining the sync process</figcaption>
