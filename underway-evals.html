@@ -94,11 +94,12 @@
 					<li><strong>Single cases and scenarios.</strong> A single case is one message and one reply, testing one behavior. Each behavior had two: one where it should happen, and one where nothing should change. A scenario is a whole conversation over several turns, with checkpoints after each turn.</li>
 					<li><strong>A model playing the user.</strong> In some scenarios a separate model played the user, following a profile written in advance. A scripted world gave it new facts each turn, like "the refund has posted".</li>
 					<li><strong>Replays.</strong> We saved runs, so we could replay them without new model calls. This made debugging easier and saved money.</li>
+					<li><strong>Fresh test cases.</strong> We had tuned the prompt on our usual cases for months, so passing them proved little. So we wrote 12 new cases, fixed the pass rules, and changed nothing until all runs were done. Code checks scored these runs at 96%. Checked by hand, only 5 of the 12 fully passed.</li>
 					<li><strong>Bugs become tests, then patterns.</strong> Every bug found on a phone became a test. From time to time we looked back over them, found patterns and fixed the cause. That kept us from piling up endless small cases.</li>
 					<li><strong>A quick suite and full suites.</strong> A quick, broad suite for small changes, to save time and money. It tells you something broke. The full suite for that area tells you what.</li>
 				</ul>
 
-				<p>People brought very different problems: refunds, insurance, school forms, bills, each with its own rules. With two people and a small budget, we could not test all of it. Our tests showed where the app broke, not that it worked everywhere.</p>
+				<p>People brought very different problems: refunds, insurance, school forms, bills, each with its own rules. We aimed wide, and we often found that our tests covered only part of what we needed. Finding the fewest cases that cover the most was a constant challenge.</p>
 
 				<p>Underway shipped, but we stopped before product-market fit. Quality wasn't the only hard part. Getting enough test users on our budget was hard too.</p>
 			</div>
