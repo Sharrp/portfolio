@@ -83,29 +83,18 @@
 
 				<p>In 2026 <a href="https://www.linkedin.com/in/olevchuk/">Oleg Levchuk</a> and I built two AI products with a team of AI coding agents. The first was a decision layer for business decisions. The second was <a href="https://apps.apple.com/jp/app/underway-ai-to-do-planner/id6792667401?l=en-US">Underway</a>, an iOS app that turns a messy life-admin problem into one living plan.</p>
 
-				<p>Each test said up front what a good result looks like. A code check decided it where possible. A judge-model handled the rest. The method changed a lot as the products changed.</p>
+				<p>What mattered most was a smooth experience for the user. In the end, every test came down to that. Each test said up front what a good result looks like. The method changed a lot as the products changed.</p>
 
-				<p>Ways we did it:</p>
+				<p>What we did:</p>
 
 				<ul>
-					<li><strong>Model vs. model.</strong> Ran two frontier models on the same three business cases before picking one. Later, put eight candidates through the same suite before switching models.</li>
-					<li><strong>Recall test.</strong> Removed the "open questions" section from a decision, asked the model to rebuild it, and scored by hand how many real gaps it found.</li>
-					<li><strong>One behavior per check.</strong> Each check had two cases: one where the behavior should fire, and one where nothing should change. This replaced long scenario runs, where too much happened at once to tell what broke.</li>
-					<li><strong>Code first, judge second.</strong> Code caught duplicate facts, steps waiting on a deleted step, and steps marked done that weren't. The judge only saw what code couldn't decide.</li>
-					<li><strong>Synthetic users.</strong> A model played the user against a scripted world, for 2–7 turns per case. Rules were checked after every turn. A red run could be replayed without calling the model again.</li>
-					<li><strong>Cost on purpose.</strong>
-						<ul>
-							<li>Each prompt change got a budget of 3, 10 or 35 calls.</li>
-							<li>Sorting API providers by price made the same model 11× cheaper.</li>
-							<li>Moving the judge to a cheaper model cut a run from $0.49 to $0.007.</li>
-						</ul>
-					</li>
-					<li><strong>Measuring rare failures.</strong> Reran one case many times to see how often a bad search query happened. The answer: one run in three, on one case out of five.</li>
-					<li><strong>A real control group.</strong> A prompt comparison showed all versions agreeing. Then we saw the "old prompt" already had our change in it. We reran it with the true old prompt.</li>
-					<li><strong>Frozen holdouts.</strong> The cases, the rubric and the pass mark were fixed before the first call.</li>
-					<li><strong>Humans where code is blind.</strong> Code scored twelve long cases at 92%, but it covered less than a third of what the cases tested. By hand: 29 turns passed, 4 partly, 8 failed, out of 41.</li>
-					<li><strong>Every device bug becomes a test.</strong> It goes in the same commit as the fix, at the cheapest layer that can catch it, UI tests included.</li>
-					<li><strong>Release gate.</strong> One command ran the server tests, the iOS unit and UI tests, and a release build before anything went to the App Store.</li>
+					<li><strong>Code checks wherever possible.</strong> Many rules are simple enough for a program to check. For example: no step appears twice, and no step is marked done before it has really happened. A judge-model handled the rest.</li>
+					<li><strong>A suite for each area of behavior.</strong> Separate sets of cases for memory, web search, clarifying questions and keeping the plan right.</li>
+					<li><strong>Single cases and scenarios.</strong> A single case is one message and one reply, testing one behavior. Each behavior had two: one where it should happen, and one where nothing should change. A scenario is a whole conversation over several turns, with checkpoints after each turn.</li>
+					<li><strong>A model playing the user.</strong> In some scenarios a separate model played the user, following a profile written in advance. A scripted world gave it new facts each turn, like "the refund has posted".</li>
+					<li><strong>Replays.</strong> We saved runs, so we could replay them without new model calls. This made debugging easier and saved money.</li>
+					<li><strong>Bugs become tests, then patterns.</strong> Every bug found on a phone became a test. From time to time we looked back over them, found patterns and fixed the cause. That kept us from piling up endless small cases.</li>
+					<li><strong>A quick suite and full suites.</strong> A quick, broad suite for small changes, to save time and money. It tells you something broke. The full suite for that area tells you what.</li>
 				</ul>
 
 				<p>Underway shipped, but we stopped before product-market fit. Quality wasn't the hardest part. Getting enough test users on our budget was.</p>
