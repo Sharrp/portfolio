@@ -89,6 +89,7 @@
 
 				<ul>
 					<li><strong>Code checks wherever possible.</strong> Many rules are simple enough for a program to check. For example: no task appears twice in the to-do list, and no task is checked off before it has really happened. A judge-model handled the rest.</li>
+					<li><strong>Honeypots.</strong> Some problems have no single right answer, like a big business decision. For those we hid things we knew a good answer must include. In the decision layer, we removed the open questions from a decision and asked the model to find them again. Counting how many it found gave a good sense of how well the model handles fuzzy problems.</li>
 					<li><strong>A suite for each area of behavior.</strong> Separate sets of cases for memory, web search, clarifying questions and keeping the plan right.</li>
 					<li><strong>Single cases and scenarios.</strong> A single case is one message and one reply, testing one behavior. Each behavior had two: one where it should happen, and one where nothing should change. A scenario is a whole conversation over several turns, with checkpoints after each turn.</li>
 					<li><strong>A model playing the user.</strong> In some scenarios a separate model played the user, following a profile written in advance. A scripted world gave it new facts each turn, like "the refund has posted".</li>
@@ -96,6 +97,8 @@
 					<li><strong>Bugs become tests, then patterns.</strong> Every bug found on a phone became a test. From time to time we looked back over them, found patterns and fixed the cause. That kept us from piling up endless small cases.</li>
 					<li><strong>A quick suite and full suites.</strong> A quick, broad suite for small changes, to save time and money. It tells you something broke. The full suite for that area tells you what.</li>
 				</ul>
+
+				<p>People brought very different problems: refunds, insurance, school forms, bills, each with its own rules. With two people and a small budget, we could not test all of it. Our tests showed where the app broke, not that it worked everywhere.</p>
 
 				<p>Underway shipped, but we stopped before product-market fit. Quality wasn't the only hard part. Getting enough test users on our budget was hard too.</p>
 			</div>
